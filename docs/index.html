@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ACCOUNTING_ALL_PERIODS_V2 — Period Menu</title>
+  <meta name="description" content="Public read-only VLADBOT accounting view with an interactive period menu.">
+  <meta property="og:title" content="ACCOUNTING_ALL_PERIODS_V2 — Period Menu">
+  <meta property="og:description" content="VLADBOT accounting sheet with an interactive period menu">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#10162c">
+  <link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body>
+  <main class="workbook-shell">
+    <section id="sheet" class="sheet-viewport" aria-label="ACCOUNTING_ALL_PERIODS_V2 spreadsheet">
+      <div class="loading">Loading ACCOUNTING_ALL_PERIODS_V2…</div>
+    </section>
+
+    <div id="menu-backdrop" class="menu-backdrop" role="presentation" hidden>
+      <aside class="period-menu" role="dialog" aria-modal="true" aria-labelledby="period-menu-title">
+        <div class="period-menu-header">
+          <div><p class="period-menu-eyebrow">ACCOUNTING VIEW</p><h2 id="period-menu-title">Choose a period</h2></div>
+          <button id="menu-close" class="menu-close" type="button" aria-label="Close menu">×</button>
+        </div>
+        <button class="period-option all-periods-option selected" type="button" data-period="all" aria-pressed="true">
+          <span>All periods</span><small>Combined view of every period</small>
+        </button>
+        <div class="menu-divider"><span>Individual periods</span></div>
+        <div class="period-grid">
+  <button class="period-option" type="button" data-period="1d" aria-pressed="false">
+    <span>1 Day</span><small>Latest daily period</small>
+  </button>
+  <button class="period-option" type="button" data-period="range" aria-pressed="false">
+    <span>Range</span><small>Selected date range</small>
+  </button>
+  <button class="period-option" type="button" data-period="7d" aria-pressed="false">
+    <span>7 Days</span><small>Rolling week</small>
+  </button>
+  <button class="period-option" type="button" data-period="30d" aria-pressed="false">
+    <span>30 Days</span><small>Rolling month</small>
+  </button>
+  <button class="period-option" type="button" data-period="60d" aria-pressed="false">
+    <span>60 Days</span><small>Two-month view</small>
+  </button>
+  <button class="period-option" type="button" data-period="90d" aria-pressed="false">
+    <span>90 Days</span><small>Quarter view</small>
+  </button>
+  <button class="period-option" type="button" data-period="180d" aria-pressed="false">
+    <span>180 Days</span><small>Half-year view</small>
+  </button>
+  <button class="period-option" type="button" data-period="365d" aria-pressed="false">
+    <span>365 Days</span><small>Full-year view</small>
+  </button></div>
+        <p id="current-period" class="current-period">Showing: All periods</p>
+      </aside>
+    </div>
+  </main>
+  <script src="app.js?v=1" defer></script>
+</body>
+</html>
