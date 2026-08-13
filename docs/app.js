@@ -12,11 +12,11 @@ Promise.all([fetch('sheet-data.json').then(r=>r.json()),fetch('sheet-layout.json
   const lastUsedRow=sheet.data.reduce((last,row,ri)=>row.some(cell=>String(cell.v||'').trim()!=='')||images[String(ri)]?ri:last,-1);
   const usedRows=sheet.data.slice(0,lastUsedRow+1),headerRowIndex=usedRows.findIndex(isHeaderRow);
   const renderRows=[...(headerRowIndex>=0?[{row:usedRows[headerRowIndex],sourceRowIndex:headerRowIndex,isHeader:true}]:[]),...usedRows.flatMap((row,sourceRowIndex)=>isHeaderRow(row)?[]:[{row,sourceRowIndex,isHeader:false}])].map(entry=>({...entry,row:prepareRow(entry.row,entry.isHeader)}));
-  const mount=document.getElementById('sheet'),backdrop=document.getElementById('menu-backdrop'),closeButton=document.getElementById('menu-close'),status=document.getElementById('current-period');
+  const mount=document.getElementById('sheet'),backdrop=document.getElementById('menu-backdrop'),closeButton=document.getElementById('menu-close'),bottomCloseButton=document.getElementById('menu-close-bottom'),status=document.getElementById('current-period');
   let selected='all',trigger;
   const visibleColumns=()=>selected==='all'?columns.map((_,i)=>i):[0,1,2,3,4,5,...Array.from({length:RANGES[selected][1]-RANGES[selected][0]+1},(_,i)=>RANGES[selected][0]+i)];
-  const openMenu=()=>{backdrop.hidden=false;requestAnimationFrame(()=>backdrop.classList.add('open'));trigger.setAttribute('aria-expanded','true');closeButton.focus()};
-  const closeMenu=()=>{backdrop.classList.remove('open');trigger.setAttribute('aria-expanded','false');setTimeout(()=>{backdrop.hidden=true;trigger.focus()},180)};
+  const openMenu=()=>{backdrop.hidden=false;backdrop.setAttribute('aria-hidden','false');requestAnimationFrame(()=>backdrop.classList.add('open'));trigger.setAttribute('aria-expanded','true');closeButton.focus()};
+  const closeMenu=()=>{backdrop.classList.remove('open');backdrop.hidden=true;backdrop.setAttribute('aria-hidden','true');trigger.setAttribute('aria-expanded','false');trigger.focus()};
   const render=()=>{
     const visible=visibleColumns(),grid=document.createElement('div');
     grid.className='sheet-grid';grid.setAttribute('role','table');grid.setAttribute('aria-rowcount',renderRows.length);grid.setAttribute('aria-colcount',visible.length);grid.style.gridTemplateColumns=visible.map(i=>columns[i]+'px').join(' ');
@@ -31,6 +31,6 @@ Promise.all([fetch('sheet-data.json').then(r=>r.json()),fetch('sheet-layout.json
     mount.replaceChildren(grid);mount.scrollLeft=0;
   };
   document.querySelectorAll('[data-period]').forEach(button=>button.addEventListener('click',()=>{selected=button.dataset.period;document.querySelectorAll('[data-period]').forEach(item=>{const active=item.dataset.period===selected;item.classList.toggle('selected',active);item.setAttribute('aria-pressed',String(active))});status.textContent='Showing: '+PERIODS.find(p=>p[0]===selected)[1];closeMenu();render()}));
-  backdrop.addEventListener('mousedown',event=>{if(event.target===backdrop)closeMenu()});closeButton.addEventListener('click',closeMenu);document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!backdrop.hidden)closeMenu()});
+  backdrop.addEventListener('mousedown',event=>{if(event.target===backdrop)closeMenu()});closeButton.addEventListener('click',closeMenu);bottomCloseButton.addEventListener('click',closeMenu);document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!backdrop.hidden)closeMenu()});
   render();
 }).catch(error=>{document.querySelector('.loading').textContent='Unable to load the accounting sheet.';console.error(error)});

@@ -238,6 +238,9 @@ export default function Home() {
               ))}
             </div>
             <p className="current-period">Showing: {PERIODS.find((period) => period.key === selectedPeriod)?.label}</p>
+            <button className="menu-close-secondary" type="button" onClick={() => setMenuOpen(false)}>
+              Close menu
+            </button>
           </aside>
         </div>
       ) : null}
