@@ -58,14 +58,21 @@ const textAlign = (value: Cell["h"]) =>
 const isHeaderRow = (row: Cell[]) =>
   row[0]?.v === "IMG" && row[1]?.v === "SKU" && row[2]?.v === "PRICE" && row[3]?.v === "COG";
 
+const CATEGORY_LABELS: Record<string, string> = {
+  PISTACHIO_TOTALS: "PISTACHIO",
+  KATAIFI_TOTALS: "KATAIFI",
+  CHOCO_TOTALS: "CHOCOS",
+};
+
 const prepareRow = (row: Cell[], isHeader: boolean) => {
-  const totalLabel = row.slice(0, 4).find((cell) => cell.v?.endsWith("_TOTALS"))?.v;
+  const totalKey = row.slice(0, 4).find((cell) => cell.v?.endsWith("_TOTALS"))?.v;
+  const categoryLabel = totalKey ? CATEGORY_LABELS[totalKey] : undefined;
   return row.map((cell, columnIndex) => {
     if (isHeader && columnIndex === 0) return { ...cell, v: "" };
-    if (totalLabel && columnIndex === 0) {
-      return { ...cell, v: totalLabel, fs: 7, h: "CENTER" as const, va: "MIDDLE" as const };
+    if (categoryLabel && columnIndex === 0) {
+      return { ...cell, v: categoryLabel, fs: 8, h: "CENTER" as const, va: "MIDDLE" as const };
     }
-    if (totalLabel && columnIndex >= 1 && columnIndex <= 3) return { ...cell, v: "" };
+    if (categoryLabel && columnIndex >= 1 && columnIndex <= 3) return { ...cell, v: "" };
     return cell;
   });
 };

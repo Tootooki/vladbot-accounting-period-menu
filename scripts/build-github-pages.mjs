@@ -62,7 +62,7 @@ const html = `<!doctype html>
       </aside>
     </div>
   </main>
-  <script src="app.js?v=1" defer></script>
+  <script src="app.js?v=2" defer></script>
 </body>
 </html>`;
 
@@ -76,7 +76,8 @@ const align=v=>v==='LEFT'?'flex-start':v==='RIGHT'?'flex-end':'center';
 const valign=v=>v==='TOP'?'flex-start':v==='BOTTOM'?'flex-end':'center';
 const textalign=v=>v==='LEFT'?'left':v==='RIGHT'?'right':'center';
 const isHeaderRow=row=>row[0]&&row[0].v==='IMG'&&row[1]&&row[1].v==='SKU'&&row[2]&&row[2].v==='PRICE'&&row[3]&&row[3].v==='COG';
-const prepareRow=(row,isHeader)=>{const totalCell=row.slice(0,4).find(cell=>cell.v&&cell.v.endsWith('_TOTALS')),totalLabel=totalCell&&totalCell.v;return row.map((cell,ci)=>{if(isHeader&&ci===0)return{...cell,v:''};if(totalLabel&&ci===0)return{...cell,v:totalLabel,fs:7,h:'CENTER',va:'MIDDLE'};if(totalLabel&&ci>=1&&ci<=3)return{...cell,v:''};return cell})};
+const CATEGORY_LABELS={PISTACHIO_TOTALS:'PISTACHIO',KATAIFI_TOTALS:'KATAIFI',CHOCO_TOTALS:'CHOCOS'};
+const prepareRow=(row,isHeader)=>{const totalCell=row.slice(0,4).find(cell=>cell.v&&cell.v.endsWith('_TOTALS')),totalKey=totalCell&&totalCell.v,categoryLabel=totalKey&&CATEGORY_LABELS[totalKey];return row.map((cell,ci)=>{if(isHeader&&ci===0)return{...cell,v:''};if(categoryLabel&&ci===0)return{...cell,v:categoryLabel,fs:8,h:'CENTER',va:'MIDDLE'};if(categoryLabel&&ci>=1&&ci<=3)return{...cell,v:''};return cell})};
 Promise.all([fetch('sheet-data.json').then(r=>r.json()),fetch('sheet-layout.json').then(r=>r.json())]).then(([sheet,layout])=>{
   const columns=layout.columnWidths,rows=layout.rowHeights,images=layout.images;
   const lastUsedRow=sheet.data.reduce((last,row,ri)=>row.some(cell=>String(cell.v||'').trim()!=='')||images[String(ri)]?ri:last,-1);
